@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ตัวละคร - Five Nights at Freddy's</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: 'Arial', sans-serif;
+      background: black;
+      color: rgb(180, 180, 180);
+      user-select: none;
+      text-shadow: 0 0 8px #aaa, 0 0 20px #bbb;
+      padding: 0 20px;
+    }
+
+    nav {
+      background-color: rgba(50, 50, 50, 0.85);
+      box-shadow: 0 0 10px #aaa;
+      margin: 20px auto;
+      max-width: 900px;
+      border-radius: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      padding: 10px 15px;
+      color: #ccc;
+      text-shadow: 0 0 5px #bbb;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus,
+    nav ul li a.active {
+      background-color: #bbb;
+      color: black;
+      box-shadow: 0 0 8px #bbb;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 2.5rem;
+      color: #fff;
+    }
+
+    .character {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 2px solid #bbb;
+      box-shadow: 0 0 15px #bbb;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 900px;
+      border-radius: 15px;
+      transition: transform 0.3s;
+    }
+
+    .character:hover {
+      transform: scale(1.02);
+    }
+
+    .character img {
+      width: 150px;
+      height: auto;
+      border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 0 10px #999;
+    }
+
+    .character-info h2 {
+      font-size: 1.5rem;
+      border-bottom: 2px solid #bbb;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .character-info p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .noise {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.05) 1px,
+        rgba(0,0,0,0) 2px,
+        rgba(0,0,0,0) 4px
+      );
+      animation: noise-move 0.3s linear infinite;
+      z-index: 10;
+    }
+
+    .scanline {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.05) 0%,
+        rgba(255,255,255,0.1) 50%,
+        rgba(255,255,255,0.05) 100%
+      );
+      background-size: 100% 4px;
+      animation: scanline-move 2s linear infinite;
+      z-index: 9;
+    }
+
+    @keyframes noise-move {
+      0% {background-position: 0 0;}
+      100% {background-position: 0 100%;}
+    }
+
+    @keyframes scanline-move {
+      0% {background-position: 0 0;}
+      100% {background-position: 0 4px;}
+    }
+
+    @media (max-width: 600px) {
+      .character {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .character img {
+        margin: 0 0 15px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="five.html">หน้าแรก</a></li>
+      <li><a href="fi1.html">ข้อมูลเกม</a></li>
+      <li><a href="fi2.html" class="active" aria-current="page">ตัวละคร</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>ตัวละคร</h1>
+
+    <div class="character">
+      <img src="images.jpg" alt="Freddy Fazbear" />
+      <div class="character-info">
+        <h2>Freddy Fazbear</h2>
+        <p>เจ้าหุ่นยนต์หมีที่เป็นหน้ากากของร้าน พยายามจับผู้เล่นในช่วงกลางคืน มีเสียงหัวเราะและเพลงที่น่ากลัวประกอบการเคลื่อนไหว</p>
+      </div>
+    </div>
+
+    <div class="character">
+      <img src="download.jpg" alt="Balloon Boy" />
+      <div class="character-info">
+        <h2>Balloon Boy</h2>
+        <p>หุ่นยนต์เด็กผู้ชายถือบอลลูน เขามีบทบาทในเกมที่สร้างความรำคาญและอุปสรรคให้กับผู้เล่น</p>
+      </div>
+    </div>
+
+    <div class="character">
+      <img src="download (1).jpg" alt="Foxy the Pirate Fox" />
+      <div class="character-info">
+        <h2>Foxy the Pirate Fox</h2>
+        <p>หุ่นยนต์สุนัขจิ้งจอกโจรสลัด มีลักษณะพิเศษในการเคลื่อนไหวและสามารถโจมตีผู้เล่นอย่างรวดเร็ว</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="noise"></div>
+  <div class="scanline"></div>
+
+</body>
+</html>

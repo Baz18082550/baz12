@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Five Nights at Freddy's - Main Page</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      background: black;
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #0f0;
+      text-shadow:
+        0 0 8px #0f0,
+        0 0 20px #0f0;
+    }
+    .main-page {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background-image: url('https://upload.wikimedia.org/wikipedia/en/3/33/Five_Nights_at_Freddy%27s_cover.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%) contrast(1.5) brightness(0.7) saturate(0.5);
+      animation: cctv-shake 0.3s infinite alternate, flickerOpacity 2s infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.5em;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      user-select: none;
+      text-shadow:
+        0 0 8px #0f0,
+        0 0 20px #0f0;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 2em;
+      user-select: none;
+      max-width: 600px;
+      color: #8f8;
+      text-shadow:
+        0 0 5px #0f0;
+    }
+    .btn-back {
+      font-size: 1.2rem;
+      padding: 12px 36px;
+      border: 2px solid #0f0;
+      color: #0f0;
+      background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s, color 0.3s;
+      user-select: none;
+    }
+    .btn-back:hover {
+      background-color: #0f0;
+      color: black;
+    }
+
+    /* Noise overlay */
+    .noise {
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.05) 1px,
+        rgba(0,0,0,0) 2px,
+        rgba(0,0,0,0) 4px
+      );
+      animation: noise-move 0.3s linear infinite;
+      mix-blend-mode: screen;
+      z-index: 10;
+    }
+    /* Scanline overlay */
+    .scanline {
+      pointer-events: none;
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,255,0,0.1) 0%,
+        rgba(0,255,0,0.15) 50%,
+        rgba(0,255,0,0.1) 100%
+      );
+      background-size: 100% 4px;
+      animation: scanline-move 2s linear infinite;
+      mix-blend-mode: screen;
+      z-index: 11;
+    }
+
+    /* กล้องวงจรปิด สั่น */
+    @keyframes cctv-shake {
+      0% {
+        transform: translate(0, 0) scale(1);
+        filter: grayscale(100%) contrast(1.5) brightness(0.7) saturate(0.5);
+      }
+      25% {
+        transform: translate(-0.3px, 0.3px) scale(1.005);
+      }
+      50% {
+        transform: translate(0.3px, -0.3px) scale(0.995);
+      }
+      75% {
+        transform: translate(-0.3px, 0.3px) scale(1.005);
+      }
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+    }
+    /* เส้นรบกวนเคลื่อนที่ */
+    @keyframes noise-move {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100%; }
+    }
+
+    /* เส้น scanline เคลื่อนที่ */
+    @keyframes scanline-move {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100%; }
+    }
+
+    /* เอฟเฟกต์จอซ่า - กระพริบ opacity ช้าลง */
+    @keyframes flickerOpacity {
+      0%, 100% {opacity: 1;}
+      25% {opacity: 0.7;}
+      50% {opacity: 0.85;}
+      75% {opacity: 0.7;}
+    }
+  </style>
+</head>
+<body>
+  <section class="main-page">
+    <h1>Five Nights at Freddy's 1</h1>
+    <p>เกมสยองขวัญเอาชีวิตรอดสุดคลาสสิกจากร้านพิซซ่า Freddy Fazbear’s Pizza</p>
+    <a href="fi1.html" class="btn-back" aria-label="กลับสู่หน้าหลัก">กลับสู่หน้าหลัก</a>
+    <div class="noise"></div>
+    <div class="scanline"></div>
+<!-- วางไว้หลังปุ่ม -->
+<script>
+  document.querySelector('.btn-back').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.body.classList.add('glitch-effect');
+    setTimeout(() => {
+      window.location.href = this.getAttribute('href');
+    }, 400);
+  });
+</script>  
+</section>
+</body>
+</html>

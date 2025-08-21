@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ข้อมูลเกม - Five Nights at Freddy's</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      background: #000;
+      color: #a0a0a0;
+      user-select: none;
+      text-shadow: 0 0 4px #999, 0 0 10px #666;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(20, 20, 20, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      z-index: 1000;
+      box-shadow: 0 0 8px #444;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: #aaa;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 8px 14px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      transition: all 0.25s ease-in-out;
+      text-shadow: 0 0 3px #999;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background-color: #888;
+      color: #111;
+      border-color: #aaa;
+      box-shadow: 0 0 10px #999;
+      outline: none;
+    }
+
+    nav ul li a.active {
+      background-color: #bbb;
+      color: #111;
+      border-color: #bbb;
+      box-shadow: 0 0 10px #ccc;
+      pointer-events: none;
+    }
+
+    main {
+      padding: 120px 20px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.8em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #ccc;
+      text-shadow: 0 0 10px #aaa;
+    }
+
+    h2 {
+      margin-top: 2em;
+      margin-bottom: 0.5em;
+      font-size: 2rem;
+      border-bottom: 2px solid #666;
+      padding-bottom: 0.2em;
+      color: #ddd;
+      text-shadow: 0 0 5px #777;
+    }
+
+    p {
+      font-size: 1.15rem;
+      margin-bottom: 1.2em;
+      color: #999;
+    }
+
+    .game-image {
+      display: block;
+      max-width: 100%;
+      margin: 1.5em auto;
+      border: 2px solid #666;
+      box-shadow: 0 0 15px #666;
+      border-radius: 10px;
+      user-select: none;
+      transition: all 0.4s ease;
+      filter: grayscale(100%) contrast(1.3) brightness(0.7);
+    }
+
+    .game-image:hover {
+      transform: scale(1.02);
+      filter: grayscale(20%) contrast(1.1) brightness(1);
+      box-shadow: 0 0 20px #aaa;
+    }
+
+    /* เอฟเฟกต์ Noise & Scanline */
+    .noise, .scanline {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: screen;
+      z-index: 999;
+    }
+
+    .noise {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.04),
+        rgba(255,255,255,0.04) 1px,
+        rgba(0,0,0,0) 2px,
+        rgba(0,0,0,0) 4px
+      );
+      animation: noise-move 0.3s linear infinite;
+    }
+
+    .scanline {
+      background: linear-gradient(
+        to bottom,
+        rgba(200,200,200,0.05) 0%,
+        rgba(200,200,200,0.1) 50%,
+        rgba(200,200,200,0.05) 100%
+      );
+      background-size: 100% 4px;
+      animation: scanline-move 2s linear infinite;
+    }
+
+    @keyframes noise-move {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100%; }
+    }
+
+    @keyframes scanline-move {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100%; }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="five.html">หน้าแรก</a></li>
+      <li><a href="fi1.html" class="active">ข้อมูลเกม</a></li>
+      <li><a href="fi2.html">ตัวละคร</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>ข้อมูลเกม</h1>
+
+    <img src="1987.jpg" alt="Five Nights at Freddy's Cover" class="game-image" />
+
+    <h2>เรื่องย่อ</h2>
+    <p>Five Nights at Freddy's (FNaF) คือเกมสยองขวัญเอาชีวิตรอดที่ได้รับความนิยมสูงสุดในยุคปัจจุบัน ผู้เล่นจะรับบทเป็นเจ้าหน้าที่รักษาความปลอดภัยกลางคืนในร้านพิซซ่าที่เต็มไปด้วยหุ่นยนต์ที่ดูน่ารักแต่มีความลับอันน่ากลัว เกมมีบรรยากาศที่ตึงเครียดและต้องใช้การวางแผนและการสังเกตอย่างละเอียดเพื่อเอาชีวิตรอดจนถึงรุ่งเช้า</p>
+
+    <h2>ระบบการเล่น</h2>
+    <p>ผู้เล่นต้องเฝ้าระวังกล้องวงจรปิดในร้านและใช้ประตูและไฟฟ้าเพื่อป้องกันหุ่นยนต์ที่เคลื่อนไหวในช่วงกลางคืน ระวังพลังงานที่จำกัดและใช้มันอย่างชาญฉลาดเพื่อไม่ให้ติดอยู่ในสถานการณ์ที่เสี่ยงอันตราย</p>
+
+    <h2>ความน่าสนใจของเกม</h2>
+    <p>ความน่าสนใจของเกมอยู่ที่การสร้างความตึงเครียดและความหลอนผ่านเสียง เอฟเฟกต์ภาพ และการคาดเดาการเคลื่อนไหวของตัวละคร อีกทั้งยังมีเรื่องราวลึกลับที่ค่อย ๆ เปิดเผยเมื่อเล่นไปเรื่อย ๆ ทำให้ผู้เล่นต้องติดตามและวางแผนอย่างรอบคอบ</p>
+  </main>
+
+  <div class="noise"></div>
+  <div class="scanline"></div>
+
+</body>
+</html>
